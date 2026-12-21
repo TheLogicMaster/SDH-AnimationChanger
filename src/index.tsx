@@ -10,7 +10,7 @@ import {
     Tabs,
     Router,
     ToggleField,
-    findModule
+    gamepadTabbedPageClasses
 } from "decky-frontend-lib";
 
 import { useEffect, useState, FC, useMemo } from "react";
@@ -166,15 +166,8 @@ const AnimationManagerRouter: FC = () => {
     const [ currentTabRoute, setCurrentTabRoute ] = useState<string>("AnimationBrowser");
     const { repoResults, downloadedAnimations } = useAnimationContext();
 
-    const { TabCount } = findModule((mod) => {
-        if (typeof mod !== 'object') return false;
-      
-        if (mod.TabCount && mod.TabTitle) {
-          return true;
-        }
-      
-        return false;
-    });
+    // Some Steam builds no longer expose the tab styles. Keep the counts visible.
+    const tabCountClass = gamepadTabbedPageClasses?.TabCount;
 
     return (
         <div
@@ -195,13 +188,13 @@ const AnimationManagerRouter: FC = () => {
                     title: "Browse Animations",
                     content: <AnimationBrowserPage />,
                     id: "AnimationBrowser",
-                    renderTabAddon: () => <span className={TabCount}>{repoResults.length}</span>
+                    renderTabAddon: () => <span className={tabCountClass}>{repoResults.length}</span>
                 },
                 {
                     title: "Installed Animations",
                     content: <InstalledAnimationsPage />,
                     id: "InstalledAnimations",
-                    renderTabAddon: () => <span className={TabCount}>{downloadedAnimations.length}</span>
+                    renderTabAddon: () => <span className={tabCountClass}>{downloadedAnimations.length}</span>
                 },
                 {
                     title: "About Animation Changer",
